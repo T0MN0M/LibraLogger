@@ -76,6 +76,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     const today = new Date();
     if (range === "WEEK") return periodRange("WEEKLY", today);
     if (range === "MONTH") return periodRange("MONTHLY", today);
+    if (range === "ALL") {
+      // From the earliest recorded purchase through today (or the latest purchase, if dated later).
+      const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const dates = purchases.filter((p) => !p.is_refunded).map((p) => p.date).sort();
+      if (!dates.length) return { start: midnight, end: midnight };
+      const first = parseISODate(dates[0]);
+      const last = parseISODate(dates.at(-1));
+      return { start: first < midnight ? first : midnight, end: last > midnight ? last : midnight };
+    }
     const start = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 89);
     return { start, end: new Date(today.getFullYear(), today.getMonth(), today.getDate()) };
   }
@@ -87,13 +96,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     const todayISO = toISODate(new Date());
     const rows = purchases.filter((p) => !p.is_refunded && p.date >= startISO && p.date <= endISO);
 
-    // Daily totals from start to today (or end of range, whichever is first)
+    // Daily totals from start to today (or end of range, whichever is first).
+    // "All" runs to the end of its range so future-dated purchases still count.
     const days = [];
-    const lastISO = todayISO < endISO ? todayISO : endISO;
+    const lastISO = range === "ALL" || endISO < todayISO ? endISO : todayISO;
+    const spentByDay = new Map();
+    for (const r of rows) spentByDay.set(r.date, (spentByDay.get(r.date) || 0) + Number(r.amount));
     let running = 0;
     for (let d = new Date(start); toISODate(d) <= lastISO; d.setDate(d.getDate() + 1)) {
       const iso = toISODate(d);
-      const spent = rows.filter((r) => r.date === iso).reduce((s, r) => s + Number(r.amount), 0);
+      const spent = spentByDay.get(iso) || 0;
       running += spent;
       days.push({ date: iso, spent, cumulative: running });
     }
