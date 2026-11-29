@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const body = $("txBody");
   const search = $("search");
   const filterCategory = $("filterCategory");
+  const sortOrder = $("sortOrder");
 
   let categories = [];
   let rows = [];
@@ -55,6 +56,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ----- Filters -----
   search.addEventListener("input", render);
   filterCategory.addEventListener("change", render);
+  sortOrder.addEventListener("change", render);
 
   // ----- Row actions (mark refunded / remove) -----
   body.addEventListener("click", async (e) => {
@@ -135,11 +137,26 @@ document.addEventListener("DOMContentLoaded", async () => {
   function filtered() {
     const q = search.value.trim().toLowerCase();
     const cat = Number(filterCategory.value);
-    return rows.filter(
+    const list = rows.filter(
       (r) =>
         (!cat || r.category_ID === cat) &&
         (!q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q))
     );
+    return sortRows(list);
+  }
+
+  // rows arrive newest first; sort() is stable, so equal prices keep newest-first order.
+  function sortRows(list) {
+    switch (sortOrder.value) {
+      case "OLDEST":
+        return list.reverse();
+      case "PRICE_DESC":
+        return list.sort((a, b) => Number(b.amount) - Number(a.amount));
+      case "PRICE_ASC":
+        return list.sort((a, b) => Number(a.amount) - Number(b.amount));
+      default:
+        return list;
+    }
   }
 
   function render() {
