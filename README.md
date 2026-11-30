@@ -36,6 +36,12 @@ WIP (Coming Soon)
 
 <br>
 
+### Test Case Instructions (for the graders)
+
+To find the specifics to run test cases, go to the TA_Test_Case_Instructions.txt file for instructions
+
+<br>
+
 ## Future Plans
 
 - Intelligent receipt scanning to quickly add transactions 🧾
