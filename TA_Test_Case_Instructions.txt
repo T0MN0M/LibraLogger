@@ -1,0 +1,47 @@
+TA Instructions for Running the Tests
+Note: to validate the tests, you will rely on the website found at libralogger.com
+
+01A - Input a first and last name on the Registration Page
+01B - Input an email on the Registration Page
+01C - Input a password on the Registration Page
+01D - Input a date of birth on the Registration Page
+
+02A - NOT YET IMPLEMENTED
+02B - NOT YET IMPLEMENTED
+02C - NOT YET IMPLEMENTED
+
+03A - Fill out a new transaction on the Transactions Page
+03B - Add that new transaction on the Transactions Page
+03C - Remove that new transaction on the Transactions Page
+03D - Try to add a new transaction without having filled out all required fields on the Transactions Page
+
+04A - Try to change the budget amount to an invalid value on the Dashboard Page
+04B - Change the budget period to weekly or monthly on the Analytics Page
+04C - Must wait for the month to change to verify that the budget balance resets on the Dashboard Page
+04D - Change the budget on the Analytics Page, but refresh the browser before pressing save. The budget should revert to its old value
+
+05A - Try changing your name in Settings
+05B - Try changing you password in Settings
+05C - Try changing your name to an empty name in Settings; attemping to do so should fail
+05D - Try changing your nickname in Settings
+05F - Try changing your nickname to an empty nickname in Settings; attempting to do so should fail
+05G - Try changing your email in Settings; this case has not been successfully implemented due to the reprecussions of faulty email data
+05H - Try changing your email to an empty email in Settings; this case has not been successfully implemented due to the reprecussions of faulty email data
+
+06A - Navigate to Transactions Page from any other page on the website via the navbar
+06B - Navigate to Analytics Page from any other page on the website via the navbar
+06C - Navigate to Resources Page from any other page on the website via the navbar
+06D - Navigate to About Page from any other page on the website via the navbar
+06E - Navigate to Profile Page from any other page on the website via the 'settings' button on the top-right corner
+06F - Navigate to Home Page from any other page on the website via the navbar
+
+07A - Give a recurring transaction a name in the Transactions Page
+07B - Give a recurring transaction an amount in the Transactions Page
+07C - Give a recurring transaction a frequency in the Transactions Page
+07D - Wait for the recurring transaction's frequency to cycle to see that the purchase repeats
+
+12A - Click the 'Enable 2FA' button in Settings
+12B - Once 2FA has been enabled, the button should change from saying 'Enable 2FA' to 'Disable 2FA'
+12C - Click the 'Disable 2FA' button in Settings
+12D - Once you've clicked 'Enable 2FA' from 12A, find the verification code in the email inbox you use for Libra Logger
+12E - If your email was wrong from 01B, the Libra Logger system will not activate 2FA to prevent users from getting locked out of their account
